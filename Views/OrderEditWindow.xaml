@@ -1,0 +1,86 @@
+<Window x:Class="ConcertManagementApp.Views.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование заказа"
+        Height="400"
+        Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2196F3" Padding="15">
+            <TextBlock Text="Редактирование заказа" 
+                      FontSize="20" 
+                      FontWeight="Bold" 
+                      Foreground="White"
+                      HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Form Content -->
+        <StackPanel Grid.Row="1" Margin="20">
+            <!-- Order ID (read-only for edit) -->
+            <StackPanel x:Name="idPanel" Orientation="Horizontal" Visibility="Collapsed">
+                <Label Content="ID заказа:" Width="150"/>
+                <TextBox x:Name="txtOrderId" Width="200" IsReadOnly="True" Background="#E0E0E0"/>
+            </StackPanel>
+
+            <!-- Article -->
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <Label Content="Артикул:" Width="150"/>
+                <TextBox x:Name="txtArticle" Width="300"/>
+            </StackPanel>
+
+            <!-- Order Date -->
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <Label Content="Дата заказа:" Width="150"/>
+                <DatePicker x:Name="dpOrderDate" Width="300"/>
+            </StackPanel>
+
+            <!-- Delivery Date -->
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <Label Content="Дата выдачи:" Width="150"/>
+                <DatePicker x:Name="dpDeliveryDate" Width="300"/>
+            </StackPanel>
+
+            <!-- Status -->
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <Label Content="Статус заказа:" Width="150"/>
+                <ComboBox x:Name="cmbStatus" Width="300">
+                    <ComboBoxItem Content="New"/>
+                    <ComboBoxItem Content="Processing"/>
+                    <ComboBoxItem Content="Shipped"/>
+                    <ComboBoxItem Content="Delivered"/>
+                    <ComboBoxItem Content="Cancelled"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Delivery Point -->
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <Label Content="Адрес пункта выдачи:" Width="150"/>
+                <TextBox x:Name="txtDeliveryPoint" Width="300"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Button Panel -->
+        <Border Grid.Row="2" Background="#E0E0E0" Padding="15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnSave" 
+                       Content="Сохранить" 
+                       Width="120"
+                       Background="#4CAF50"
+                       Click="BtnSave_Click"/>
+                <Button x:Name="btnCancel" 
+                       Content="Отмена" 
+                       Width="120"
+                       Background="#FF5252"
+                       Click="BtnCancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
